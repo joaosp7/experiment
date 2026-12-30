@@ -4,25 +4,7 @@
 #include <fstream>
 #include <string>
 #include "io/io.h"
-
-std::array<uint8_t, 0x800> RAM{};
-std::array<uint8_t, 0x8000> ROM{};
-
-
-uint8_t Read(uint16_t Adress){
-
-    if (Adress < 0x800) {
-        return RAM[Adress];
-    }
-
-    if (Adress >= 0x8000){
-        return ROM[Adress-0x8000];
-    }
-
-}
-
-
-
+#include "memory/memory.h"
 
 int main(){
 
@@ -33,6 +15,7 @@ std::cout << "This is a new line" << '\n';
 //uint8_t programCounter;
 //uint8_t A, X, Y;
 
+Memory memory;
 std::ifstream file;
 
 std::array<uint8_t, 0x8000> header{};
@@ -55,9 +38,5 @@ std::cout << "Valid NES signature. \n";
 return 0;
 
 // check PRG ROM size
-
-
-
-
 
 }
