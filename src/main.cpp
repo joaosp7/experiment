@@ -16,6 +16,9 @@ std::cout << "This is a new line" << '\n';
 //uint8_t A, X, Y;
 
 Memory memory;
+memory.ROM[0] = 65;
+uint8_t mem = memory.Read(0x8000);
+std::cout << mem << '\n';
 std::ifstream file;
 
 std::array<uint8_t, 0x8000> header{};

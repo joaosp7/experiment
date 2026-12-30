@@ -1,6 +1,6 @@
 #pragma once
 #include <array>
-
+#include <cstdint>
 
 struct Memory {
     std::array<uint8_t, 0x800> RAM{};
