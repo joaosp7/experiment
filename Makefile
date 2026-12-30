@@ -1,8 +1,8 @@
-CXX := clang++
-CXXFLAGS := -std=c++23 -Wall -Wextra
 SRC_DIR := ./src
+CXX := clang++
+CXXFLAGS := -std=c++23 -Wall -Wextra -I$(SRC_DIR)
 BUILD_DIR := ./build
-SOURCES := $(wildcard $(SRC_DIR)/*.cpp)
+SOURCES := $(wildcard $(SRC_DIR)/*.cpp $(SRC_DIR)/*/*.cpp)
 TARGET := $(BUILD_DIR)/app
 #For now we dont have incremental builds but will be something in the future
 OBJS := $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
