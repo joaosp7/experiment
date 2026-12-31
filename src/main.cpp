@@ -5,6 +5,7 @@
 #include <string>
 #include "io/io.h"
 #include "memory/memory.h"
+#include "cpu/cpu.h"
 
 int main(){
 
@@ -14,7 +15,7 @@ std::string path = "./resources/1_Example.nes";
 std::cout << "This is a new line" << '\n';
 //uint8_t programCounter;
 //uint8_t A, X, Y;
-
+CPU cpu;
 Memory memory;
 memory.ROM[0] = 65;
 uint8_t mem = memory.Read(0x8000);
@@ -41,5 +42,9 @@ std::cout << "Valid NES signature. \n";
 return 0;
 
 // check PRG ROM size
+
+while(!cpu.halted){
+    
+}
 
 }
